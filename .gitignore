@@ -1,0 +1,11 @@
+**/bin/
+**/obj/
+dist/
+test-results/
+.vs/
+*.user
+*.pfx
+*.pem
+*.key
+app.log
+settings.json

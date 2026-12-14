@@ -1,0 +1,107 @@
+<Window x:Class="FileSwapper.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="File Swapper" Width="440" Height="514" WindowStartupLocation="Manual" WindowStyle="None" ResizeMode="NoResize"
+ AllowsTransparency="True" Background="Transparent" Foreground="#EDF3FC" FontFamily="Segoe UI" ShowInTaskbar="False" Topmost="True" PreviewKeyDown="WindowKeyDown">
+ <Border x:Name="PanelRoot" Margin="7" Background="#101A2A" BorderBrush="#657E9A" BorderThickness="1" CornerRadius="8">
+  <Border.RenderTransform><TranslateTransform/></Border.RenderTransform>
+  <Grid>
+   <Grid.RowDefinitions><RowDefinition Height="74"/><RowDefinition Height="0"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/><RowDefinition Height="33"/></Grid.RowDefinitions>
+   <Grid Margin="19,0,14,0">
+    <Grid.ColumnDefinitions><ColumnDefinition Width="43"/><ColumnDefinition Width="*"/><ColumnDefinition Width="56"/><ColumnDefinition Width="32"/><ColumnDefinition Width="32"/><ColumnDefinition Width="32"/></Grid.ColumnDefinitions>
+    <Border Width="32" Height="32" Background="#173D50" CornerRadius="10" HorizontalAlignment="Left"><Viewbox Width="22" Height="18" HorizontalAlignment="Center" VerticalAlignment="Center"><Canvas Width="22" Height="18"><Path Data="M 2,5 L 20,5 M 15,1 L 20,5 L 15,9 M 20,13 L 2,13 M 7,9 L 2,13 L 7,17" Stroke="#6AE3F7" StrokeThickness="1.8" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"/></Canvas></Viewbox></Border>
+    <StackPanel Grid.Column="1" VerticalAlignment="Center"><TextBlock Text="File Swapper" FontSize="17" FontWeight="SemiBold"/><TextBlock x:Name="LocalName" FontSize="11" Foreground="#8DA3BF" TextTrimming="CharacterEllipsis" Margin="0,4,0,0"/></StackPanel>
+    <Button x:Name="SoundToggle" Grid.Column="3" Width="28" Height="28" Padding="0" Background="#15243A" BorderBrush="#48617C" Click="SoundToggleClick" AutomationProperties.Name="Звук приёма файлов включён"><Viewbox Width="17" Height="17"><Canvas Width="20" Height="20"><Path x:Name="SpeakerBody" Data="M 2,7 L 6,7 11,3 11,17 6,13 2,13 Z" Stroke="#6AE3F7" StrokeThickness="1.7" StrokeLineJoin="Round"/><Path x:Name="SpeakerWaves" Data="M 14,6 Q 18,10 14,14 M 16,3 Q 23,10 16,17" Stroke="#6AE3F7" StrokeThickness="1.7" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/><Path x:Name="SpeakerMute" Data="M 14,7 L 19,12 M 19,7 L 14,12" Stroke="#91A4BD" StrokeThickness="1.9" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Visibility="Collapsed"/></Canvas></Viewbox></Button>
+    <Grid x:Name="TransferSwitchBox" Grid.Column="2" Width="52" Height="44" VerticalAlignment="Center" Margin="0,-14,0,0"><Grid.RowDefinitions><RowDefinition Height="16"/><RowDefinition Height="28"/></Grid.RowDefinitions><TextBlock Text="Передача" FontSize="9" Foreground="#91ABC6" HorizontalAlignment="Center" VerticalAlignment="Center"/><Viewbox Grid.Row="1" Width="42" Height="24"><CheckBox x:Name="TransferSwitch" Style="{StaticResource PeerSwitch}" IsChecked="True" ToolTip="Приём и передача файлов на этом ПК" Click="TransferSwitchClick"/></Viewbox></Grid>
+    <Button x:Name="HeaderNav" Grid.Column="4" Width="28" Height="28" Padding="0" Background="#15243A" BorderBrush="#48617C" ToolTip="Настройки" Click="HeaderNavClick"><Viewbox Width="17" Height="17"><Canvas Width="16" Height="16"><Path x:Name="HeaderGlyph" Data="M 8.000,2.400 L 9.424,0.840 L 10.794,1.256 L 11.111,3.344 L 11.960,4.040 L 14.070,3.944 L 14.744,5.206 L 13.492,6.907 L 13.600,8.000 L 15.160,9.424 L 14.744,10.794 L 12.656,11.111 L 11.960,11.960 L 12.056,14.070 L 10.794,14.744 L 9.093,13.492 L 8.000,13.600 L 6.576,15.160 L 5.206,14.744 L 4.889,12.656 L 4.040,11.960 L 1.930,12.056 L 1.256,10.794 L 2.508,9.093 L 2.400,8.000 L 0.840,6.576 L 1.256,5.206 L 3.344,4.889 L 4.040,4.040 L 3.944,1.930 L 5.206,1.256 L 6.907,2.508 Z M 10.7,8 A 2.7,2.7 0 1 1 5.3,8 A 2.7,2.7 0 1 1 10.7,8" Stroke="#9BB3CF" StrokeThickness="2" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/></Canvas></Viewbox></Button>
+    <Button Grid.Column="5" Width="28" Height="28" Padding="0" Background="#15243A" BorderBrush="#48617C" ToolTip="Скрыть в трей" Click="CloseClick"><Viewbox Width="12" Height="12"><Canvas Width="12" Height="12"><Path Data="M 1,1 L 11,11 M 11,1 L 1,11" Stroke="#9BB3CF" StrokeThickness="2.3" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/></Canvas></Viewbox></Button>
+   </Grid>
+
+   <ScrollViewer x:Name="ContentScroll" Grid.Row="2" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="18,9,18,13">
+    <Grid>
+     <StackPanel x:Name="DevicesPage">
+      <Grid Margin="1,0,1,10"><TextBlock Text="МОИ КОМПЬЮТЕРЫ" FontSize="10" FontWeight="SemiBold" Foreground="#7891AF"/><TextBlock x:Name="OnlineCount" Text="0 в сети" HorizontalAlignment="Right" Foreground="#7BDCC9" FontSize="11"/></Grid>
+      <StackPanel x:Name="PairedList"/>
+      <Border x:Name="EmptyPaired" Background="#15243A" BorderBrush="#253A54" BorderThickness="1" CornerRadius="11" Padding="14">
+       <StackPanel><TextBlock Text="Добавим другой компьютер" FontSize="14" FontWeight="SemiBold"/><TextBlock Text="Запустите File Swapper на обоих ПК в одной сети Wi-Fi, затем привяжите их по коду." Foreground="#8CA5C3" FontSize="12" LineHeight="17" TextWrapping="Wrap" Margin="0,7,0,0"/></StackPanel>
+      </Border>
+      <Grid Margin="1,14,0,9"><TextBlock Text="РЯДОМ В СЕТИ" FontSize="10" FontWeight="SemiBold" Foreground="#7891AF" VerticalAlignment="Center"/><Button x:Name="ScanButton" FontSize="13" HorizontalAlignment="Right" Padding="10,7" Background="#15243A" BorderBrush="#3F5976" Click="ScanClick"><StackPanel Orientation="Horizontal"><Viewbox Width="19" Height="19" Margin="0,0,7,0"><Path Data="M 15,5 A 6,6 0 1 0 16,11 M 15,1 L 15,5 11,5" Stroke="#AFD8ED" StrokeThickness="2" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"/></Viewbox><TextBlock Text="Поиск" VerticalAlignment="Center"/></StackPanel></Button></Grid>
+      <StackPanel x:Name="NearbyList"/>
+      <TextBlock x:Name="EmptyNearby" Text="Новых устройств пока нет. На другом ПК тоже должно работать приложение." Foreground="#7E96B4" FontSize="12" LineHeight="17" TextWrapping="Wrap" Margin="1,0,1,9"/>
+      <Border Background="#142D3B" BorderBrush="#244959" BorderThickness="1" CornerRadius="11" Padding="13" Margin="0,5,0,0">
+       <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+        <StackPanel VerticalAlignment="Center"><TextBlock Text="Привязать к этому ПК" FontSize="13" FontWeight="SemiBold"/><TextBlock x:Name="PairCode" Text="Код действует 2 минуты" Foreground="#89AFC2" FontSize="11" Margin="0,6,9,0" TextWrapping="Wrap"/></StackPanel>
+        <Button x:Name="AllowPairButton" Grid.Column="1" Content="Показать код" Style="{StaticResource Primary}" FontSize="13" Padding="11,8" VerticalAlignment="Center" ContentTemplate="{StaticResource ButtonLabel}" Foreground="Black" Click="AllowPairClick"/>
+       </Grid>
+      </Border>
+      <StackPanel x:Name="Activity" Margin="1,12,1,0" Visibility="Collapsed"><TextBlock Text="ПОСЛЕДНИЕ ПЕРЕДАЧИ" FontSize="14" FontWeight="SemiBold" Foreground="#B8EAF5" Margin="0,0,0,7"/><ScrollViewer MaxHeight="160" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"><StackPanel x:Name="HistoryList"/></ScrollViewer></StackPanel>
+     </StackPanel>
+     <StackPanel x:Name="SettingsPage" Visibility="Collapsed">
+      <Button Content="Автономный режим" ContentTemplate="{StaticResource ButtonLabel}" FontSize="13" Margin="0,0,0,14" Click="AutonomousPageClick"/>
+      <TextBlock Text="Имя этого компьютера" FontSize="12" Foreground="#A5B9D2"/><TextBox x:Name="NameInput" MaxLength="64" FontSize="13" Margin="0,7,0,15"/>
+      <CheckBox x:Name="AutoStartInput" Style="{StaticResource SettingsSwitch}" Content="Запускать вместе с Windows" FontSize="13" Margin="0,0,0,16"/>
+      <CheckBox x:Name="WindowAnimationInput" Style="{StaticResource SettingsSwitch}" Content="Анимация сворачивания окон (beta)" FontSize="13" Margin="0,0,0,14" ToolTip="Дополнительный эффект поверх штатной анимации Windows"/>
+      <Button x:Name="GlowColorButton" Content="Цвет свечения края" ContentTemplate="{StaticResource ButtonLabel}" FontSize="13" Margin="0,0,0,14" Click="GlowColorClick"/>
+      <TextBlock Text="Звук приёма файлов" FontSize="12" Foreground="#A5B9D2" Margin="0,0,0,7"/>
+      <Grid Margin="0,0,0,14"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="40"/></Grid.ColumnDefinitions>
+       <ComboBox x:Name="ReceiveSoundChoice" FontSize="13" SelectionChanged="ReceiveSoundChanged" AutomationProperties.Name="Звук приёма файлов"/>
+       <Button Grid.Column="1" Width="32" Height="32" Padding="0" HorizontalAlignment="Right" Click="PreviewSoundClick" AutomationProperties.Name="Прослушать выбранный звук"><Viewbox Width="12" Height="12"><Path Data="M 2,1 L 11,6 2,11 Z" Fill="#AFD8ED"/></Viewbox></Button>
+      </Grid>
+      <Button Content="Сохранить настройки" Style="{StaticResource Primary}" FontSize="13" ContentTemplate="{StaticResource ButtonLabel}" Foreground="Black" Click="SaveClick"/>
+      <Button Content="Инфо" ContentTemplate="{StaticResource ButtonLabel}" FontSize="13" Margin="0,10,0,0" Click="InfoClick"/>
+      <Button Content="Сбросить настройки" ContentTemplate="{StaticResource ButtonLabel}" FontSize="13" Margin="0,10,0,0" Click="ResetClick"/>
+      <Button Content="Выйти из File Swapper" Style="{StaticResource Danger}" Height="40" FontSize="13" FontWeight="SemiBold" Margin="0,14,0,0" ContentTemplate="{StaticResource ButtonLabel}" Foreground="Black" Click="QuitClick"/>
+     </StackPanel>
+     <StackPanel x:Name="AutonomousPage" Visibility="Collapsed">
+      <Border Background="#15243A" BorderBrush="#253A54" BorderThickness="1" CornerRadius="11" Padding="13" Margin="0,0,0,14">
+       <Grid><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions><Grid.RowDefinitions><RowDefinition/></Grid.RowDefinitions>
+        <TextBlock Text="Автономный режим" FontSize="14" FontWeight="SemiBold" VerticalAlignment="Center"/>
+        <CheckBox x:Name="AutonomousSwitch" Grid.Column="1" Style="{StaticResource PeerSwitch}" Click="AutonomousSwitchClick" AutomationProperties.Name="Автономный режим"/>
+       </Grid>
+      </Border>
+      <Grid Margin="1,0,1,10"><TextBlock Text="МОИ КОМПЬЮТЕРЫ" FontSize="10" FontWeight="SemiBold" Foreground="#7891AF"/><TextBlock x:Name="FieldOnlineCount" HorizontalAlignment="Right" Foreground="#7BDCC9" FontSize="11"/></Grid>
+      <StackPanel x:Name="FieldPairedList"/>
+      <Border x:Name="EmptyFieldPaired" Background="#15243A" BorderBrush="#253A54" BorderThickness="1" CornerRadius="11" Padding="14"><StackPanel><TextBlock Text="Добавим прямое соединение" FontSize="14" FontWeight="SemiBold"/><TextBlock Text="Включите автономный режим на другом компьютере. Роутер и интернет не нужны." Foreground="#8CA5C3" FontSize="12" TextWrapping="Wrap" Margin="0,7,0,0"/></StackPanel></Border>
+      <Grid Margin="1,14,0,9"><TextBlock Text="РЯДОМ" FontSize="10" FontWeight="SemiBold" Foreground="#7891AF" VerticalAlignment="Center"/><Button x:Name="DirectScanButton" HorizontalAlignment="Right" FontSize="13" Padding="10,7" Background="#15243A" BorderBrush="#3F5976" Click="DirectScanClick"><StackPanel Orientation="Horizontal"><Viewbox Width="19" Height="19" Margin="0,0,7,0"><Path Data="M 15,5 A 6,6 0 1 0 16,11 M 15,1 L 15,5 11,5" Stroke="#AFD8ED" StrokeThickness="2" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"/></Viewbox><TextBlock Text="Поиск" VerticalAlignment="Center"/></StackPanel></Button></Grid>
+      <StackPanel x:Name="FieldNearbyList"/>
+      <StackPanel x:Name="DirectList"/>
+      <Border Background="#142D3B" BorderBrush="#244959" BorderThickness="1" CornerRadius="11" Padding="13" Margin="0,5,0,0">
+       <Grid><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions><StackPanel VerticalAlignment="Center"><TextBlock Text="Привязать к этому ПК" FontSize="13" FontWeight="SemiBold"/><TextBlock x:Name="FieldPairCode" Text="Отдельный код режима" Foreground="#89AFC2" FontSize="11" Margin="0,6,9,0" TextWrapping="Wrap"/></StackPanel><Button x:Name="FieldAllowPairButton" Grid.Column="1" Content="Показать код" Style="{StaticResource Primary}" FontSize="13" Padding="11,8" VerticalAlignment="Center" ContentTemplate="{StaticResource ButtonLabel}" Foreground="Black" Click="FieldAllowPairClick"/></Grid>
+      </Border>
+      <Expander Header="Подключение и диагностика" Foreground="#91ABC6" FontSize="12" Margin="0,14,0,0"><StackPanel Margin="0,10,0,0">
+       <TextBlock x:Name="AutonomousStatus" FontSize="12" Foreground="#91ABC6" TextWrapping="Wrap" Margin="0,0,0,8"/>
+       <TextBlock Text="Bluetooth" FontSize="12" FontWeight="SemiBold" Margin="0,7,0,6"/>
+       <TextBlock x:Name="BluetoothStatus" FontSize="12" Foreground="#91ABC6" TextWrapping="Wrap" Margin="0,0,0,8"/>
+       <StackPanel x:Name="BluetoothList"/>
+       <Button Content="Поиск Bluetooth" ContentTemplate="{StaticResource ButtonLabel}" Click="BluetoothScanClick" Margin="0,6,0,0"/>
+      </StackPanel></Expander>
+      <StackPanel x:Name="FieldActivity" Margin="1,12,1,0" Visibility="Collapsed"><TextBlock Text="ПОСЛЕДНИЕ ПЕРЕДАЧИ" FontSize="14" FontWeight="SemiBold" Foreground="#B8EAF5" Margin="0,0,0,7"/><ScrollViewer MaxHeight="160" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"><StackPanel x:Name="FieldHistoryList"/></ScrollViewer></StackPanel>
+     </StackPanel>
+     <StackPanel x:Name="InfoPage" Visibility="Collapsed">
+      <TextBlock Text="Как работает передача" FontSize="17" FontWeight="SemiBold" Margin="0,0,0,16"/>
+      <TextBlock Text="1. Свяжите компьютеры" FontSize="14" FontWeight="SemiBold"/>
+      <TextBlock Text="Запустите File Swapper на обоих ПК в одной локальной сети. На принимающем ПК нажмите «Показать код», на отправляющем найдите его в списке и выберите «Привязать». Введите код и подтвердите связь на втором ПК." FontSize="13" Foreground="#A9BED5" TextWrapping="Wrap" LineHeight="20" Margin="0,6,0,14"/>
+      <TextBlock Text="2. Перетащите файлы к краю" FontSize="14" FontWeight="SemiBold"/>
+      <TextBlock Text="В карточке ПК выберите сторону полосой вокруг монитора и включите «Передачу». Перетащите файлы к этому внешнему краю экрана и отпустите мышь. Можно бросить файлы прямо на карточку ПК. Передача идёт напрямую между компьютерами, без облака." FontSize="13" Foreground="#A9BED5" TextWrapping="Wrap" LineHeight="20" Margin="0,6,0,14"/>
+      <TextBlock Text="Копирование и перенос" FontSize="14" FontWeight="SemiBold"/>
+      <TextBlock Text="Обычное перетаскивание копирует файлы. Для переноса сначала вырежьте их через Ctrl+X, затем перетащите тот же набор файлов. Оригиналы удаляются только после подтверждённой доставки и повторной проверки; изменённые или занятые файлы сохраняются." FontSize="13" Foreground="#A9BED5" TextWrapping="Wrap" LineHeight="20" Margin="0,6,0,14"/>
+      <TextBlock Text="Куда попадут файлы" FontSize="14" FontWeight="SemiBold"/>
+      <TextBlock Text="На принимающем ПК выбирается верхняя открытая несвёрнутая папка Проводника. Если подходящей папки нет — рабочий стол. Место назначения фиксируется в начале приёма. Совпадающие имена не перезаписываются: добавляется номер." FontSize="13" Foreground="#A9BED5" TextWrapping="Wrap" LineHeight="20" Margin="0,6,0,14"/>
+      <TextBlock Text="Эффекты и статус" FontSize="14" FontWeight="SemiBold"/>
+      <TextBlock Text="После успешного приёма звучит короткий сигнал. Динамик вверху основной страницы выключает звук, а в настройках можно выбрать и прослушать другой сигнал. На активном рабочем столе или в папке анимация использует реальные места новых значков. Если передача длится больше 5 секунд, появляется окно прогресса. Поверх полноэкранных приложений эффекты скрываются." FontSize="13" Foreground="#A9BED5" TextWrapping="Wrap" LineHeight="20" Margin="0,6,0,14"/>
+      <TextBlock Text="История и несколько экранов" FontSize="14" FontWeight="SemiBold"/>
+      <TextBlock Text="Внизу основной страницы сохраняются последние 10 успешных передач. У входящей записи кнопка «Папка» открывает место приёма. Зоны работают на внешних краях подключённых мониторов; общие стыки пропускают перетаскивание между экранами." FontSize="13" Foreground="#A9BED5" TextWrapping="Wrap" LineHeight="20" Margin="0,6,0,4"/>
+     </StackPanel>
+    </Grid>
+   </ScrollViewer>
+   <Border x:Name="StatusPanel" Grid.Row="3" Background="#342B22" CornerRadius="8" Margin="18,0,18,8" Padding="10,8" Visibility="Collapsed">
+    <Grid><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="20"/></Grid.ColumnDefinitions>
+     <ScrollViewer MaxHeight="45" VerticalScrollBarVisibility="Auto"><TextBlock x:Name="Status" FontSize="11" Foreground="#E6C59C" TextWrapping="Wrap" LineHeight="15"/></ScrollViewer>
+     <Button Grid.Column="1" Content="×" FontSize="13" Padding="0" Background="Transparent" BorderBrush="Transparent" Foreground="#C7AC89" VerticalAlignment="Top" Click="ClearStatusClick"/>
+    </Grid>
+   </Border>
+   <Border Grid.Row="4" BorderBrush="#22334A" BorderThickness="0,1,0,0" CornerRadius="0,0,8,8" Background="#500D1726">
+    <Grid Margin="19,0"><TextBlock x:Name="NetworkStatus" Text="●  Локальная сеть" Foreground="#70CDBA" FontSize="11" VerticalAlignment="Center"/><StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center"><TextBlock Text="made by Livi4n" FontSize="10" Foreground="#7891AF" Margin="0,0,10,0"/><TextBlock Text="v1.3.1" Foreground="#607B9D" FontSize="10"/></StackPanel></Grid>
+   </Border>
+  </Grid>
+ </Border>
+</Window>
+

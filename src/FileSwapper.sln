@@ -1,0 +1,40 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FileSwapper", "FileSwapper\FileSwapper.csproj", "{1EAF7238-25DA-4B81-BD98-97FD877B2557}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FileSwapper.Core", "FileSwapper.Core\FileSwapper.Core.csproj", "{3D20CD9F-D09D-481E-97A0-B293E7AEF92B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FileSwapper.Tests", "FileSwapper.Tests\FileSwapper.Tests.csproj", "{74F2E510-5AC9-403B-BB81-FBBFBA40A508}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FileSwapper.WindowsTests", "FileSwapper.WindowsTests\FileSwapper.WindowsTests.csproj", "{474FA365-5743-4FBF-B49C-D940B04106EE}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{1EAF7238-25DA-4B81-BD98-97FD877B2557}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1EAF7238-25DA-4B81-BD98-97FD877B2557}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1EAF7238-25DA-4B81-BD98-97FD877B2557}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1EAF7238-25DA-4B81-BD98-97FD877B2557}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3D20CD9F-D09D-481E-97A0-B293E7AEF92B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3D20CD9F-D09D-481E-97A0-B293E7AEF92B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3D20CD9F-D09D-481E-97A0-B293E7AEF92B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3D20CD9F-D09D-481E-97A0-B293E7AEF92B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{74F2E510-5AC9-403B-BB81-FBBFBA40A508}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{74F2E510-5AC9-403B-BB81-FBBFBA40A508}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{74F2E510-5AC9-403B-BB81-FBBFBA40A508}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{74F2E510-5AC9-403B-BB81-FBBFBA40A508}.Release|Any CPU.Build.0 = Release|Any CPU
+		{474FA365-5743-4FBF-B49C-D940B04106EE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{474FA365-5743-4FBF-B49C-D940B04106EE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{474FA365-5743-4FBF-B49C-D940B04106EE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{474FA365-5743-4FBF-B49C-D940B04106EE}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal
